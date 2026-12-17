@@ -1,6 +1,33 @@
-# CherukadAI Platform
+# CherukadAI — Multi-Tenant AI Orchestration Platform
 
-CherukadAI is a multi-tenant AI orchestration platform built as a modular monolith.
+![Conceptual CherukadAI platform architecture](docs/cover.png)
+
+An in-development AI platform structured as a modular monolith. It combines a FastAPI backend, Next.js frontend, relational storage and asynchronous worker infrastructure, with a design intended to support configurable AI-powered products.
+
+**Status:** Development scaffold and architecture design. Not a verified production deployment.
+
+## Engineering focus
+
+- Versioned FastAPI application and domain modules
+- Next.js / React / TypeScript web application
+- Async SQLAlchemy, Alembic migrations and PostgreSQL
+- Redis cache / broker and Celery background workers
+- Docker Compose local development environment
+- Architecture planning for multi-tenancy, RBAC, workflow orchestration, approvals, audit, provider integration and product catalogs
+
+The architecture document describes proposed capabilities; it should not be interpreted as proof that every design is implemented or tested.
+
+## Conceptual system layout
+
+```mermaid
+flowchart LR
+  UI[Next.js web application] --> API[FastAPI API]
+  API --> Domain[Domain modules]
+  Domain --> DB[(PostgreSQL)]
+  Domain --> Redis[(Redis)]
+  Redis --> Worker[Celery workers]
+  Worker --> DB
+```
 
 ## Repository Layout
 
@@ -75,4 +102,7 @@ cd frontend
 npm test
 npm run lint
 ```
-"# cherukadAi" 
+
+## Design documentation
+
+Read [ARCHITECTURE.md](ARCHITECTURE.md) for planned module boundaries, security considerations and workflow design. Do not commit environment files or real provider credentials. Run and verify the local environment before describing a feature as production-ready.
